@@ -1,123 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Computer Science ePortfolio - Breia Torrens | Home</title>
-    <style>
-        :root {
-            --primary-color: #0f172a;
-            --accent-color: #2563eb;
-            --bg-color: #f8fafc;
-            --text-color: #334155;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 2rem 1rem;
-            text-align: center;
-        }
-        nav {
-            display: flex;
-            justify-content: center;
-            background-color: #1e293b;
-            padding: 0.75rem;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 1rem;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: #60a5fa;
-        }
-        .container {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-        }
-        section {
-            padding: 2rem 0;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        section:last-child {
-            border-bottom: none;
-        }
-        h1, h2 {
-            color: var(--primary-color);
-        }
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            text-decoration: none;
-            margin-top: 1rem;
-        }
-        .btn:hover {
-            background-color: #1d4ed8;
-        }
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            color: #64748b;
-            font-size: 0.875rem;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breia Torrens | Computer Science Capstone ePortfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    header p { color: var(--primary); font-size: 1.15rem; margin-top: 0.5rem; font-weight: 500; }
+    nav {
+      background-color: rgba(15, 23, 42, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    main { max-width: 1050px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { color: #e2e8f0; font-size: 1.2rem; margin: 1.25rem 0 0.5rem; }
+    p { color: var(--muted); margin-bottom: 1rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+    .badge {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+    .btn-primary { background-color: var(--primary); color: #0f172a; }
+    .btn-primary:hover { background-color: #7dd3fc; transform: translateY(-1px); }
+    .btn-secondary {
+      background-color: var(--surface-light);
+      color: var(--text);
+      border: 1px solid #475569;
+    }
+    .btn-secondary:hover { background-color: #475569; transform: translateY(-1px); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background-color: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 1.05rem; }
+    ul { margin-left: 1.25rem; color: var(--muted); margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; }
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>My Computer Science ePortfolio - Breia Torrens</h1>
-        <p>Showcasing software engineering, database architecture, and security enhancements.</p>
-    </header>
+<header>
+  <h1>Breia Torrens</h1>
+  <p>Computer Science Capstone ePortfolio &bull; Southern New Hampshire University</p>
+  <div style="margin-top:0.75rem; color:#94a3b8; font-size:0.95rem;">
+    Onsite Support Engineer (Locus Robotics) &bull; B.S. in Computer Science (3.62 GPA, Cum Laude Track)
+  </div>
+</header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">Professional Self-Assessment</a>
-        <a href="#artifacts">Code Artifacts</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<nav>
+  <a href="#self-assessment">Professional Self-Assessment</a>
+  <a href="#code-review">Code Review</a>
+  <a href="#software-design">Software Design &amp; Engineering</a>
+  <a href="#algorithms">Algorithms &amp; Data Structures</a>
+  <a href="#databases">Databases</a>
+</nav>
 
-    <div class="container">
-        <section id="home">
-            <h2>Welcome</h2>
-            <p>Welcome to my professional ePortfolio. This collection demonstrates my technical competency in full-stack development, secure coding standards, database optimization, and software design through rigorous academic and professional projects.</p>
-        </section>
-
-        <section id="about">
-            <h2>Professional Self-Assessment</h2>
-            <p>Throughout my computer science education and professional experience, I have developed a strong foundation in designing maintainable, secure, and efficient systems. This ePortfolio highlights my growth in implementing robust security controls, managing databases, and applying Agile methodologies.</p>
-        </section>
-
-        <section id="artifacts">
-            <h2>Featured Artifacts & Enhancement Plan</h2>
-            <p>Explore my project submissions and security enhancements, including vulnerability assessments and mitigation strategies.</p>
-            <a href="enhancement-plan.html" class="btn">View Enhancement Plan</a>
-        </section>
-
-        <section id="contact">
-            <h2>Contact & Professional Links</h2>
-            <p>Connect with me via GitHub or LinkedIn to discuss my technical projects and professional background.</p>
-        </section>
+<main>
+  <!-- 1. PROFESSIONAL SELF-ASSESSMENT (FIRST SECTION AS REQUIRED) -->
+  <section id="self-assessment">
+    <h2>Professional Self-Assessment</h2>
+    <div class="badge-row">
+      <span class="badge">Java &amp; Spring Boot</span>
+      <span class="badge">JUnit 5 &amp; Algorithmic Optimization</span>
+      <span class="badge">Node.js, Express &amp; MongoDB</span>
+      <span class="badge">C++ &amp; OpenGL</span>
+      <span class="badge">Embedded Linux &amp; Robotics</span>
+      <span class="badge">Application Security</span>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Computer Science ePortfolio. All rights reserved.</p>
-    </footer>
+    <h3>Career Trajectory &amp; Engineering Philosophy</h3>
+    <p>
+      Completing my Bachelor of Science in Computer Science at Southern New Hampshire University represents the culmination of a deliberate career transformation from business operations and marketing into software and systems engineering. Building on an earlier foundation in business administration, territory sales management, and multi-platform marketing coordination, I earned a 3.62 GPA on the Cum Laude honors track and transitioned into my current full-time role as an Onsite Support Engineer at Locus Robotics in Louisville, Kentucky. Supporting automated warehouse robotics fleets in a live logistics environment has solidified my core engineering philosophy: resilient software must combine clean modular architecture, algorithmic efficiency, and proactive security controls to perform reliably under real-world operational constraints.
+    </p>
+
+    <h3>Core Program Competencies &amp; Broader Technical Experience</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Team Collaboration &amp; Stakeholder Communication</h4>
+        <p>
+          Shaped by four years as an NCAA women's basketball guard at Bellarmine University and technical leadership roles, I bridge communication between warehouse floor associates, operations managers, and software engineers—authoring diagnostic SOPs and troubleshooting robotics arrays using SSH, FleetAdmin, and live telemetry.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Full-Stack, Graphics &amp; Embedded Systems</h4>
+        <p>
+          Beyond my capstone artifacts, I built a 3D OpenGL listening environment in C++ (CS 330), a Python/Dash/MongoDB shelter analytics dashboard (CS 340), and Raspberry Pi GPIO/UART/I2C hardware systems including a Morse code state machine and temperature/humidity LCD monitor (CS 350).
+        </p>
+      </div>
+      <div class="card">
+        <h4>Proactive Security Mindset</h4>
+        <p>
+          I treat security as a foundational design requirement rather than an afterthought—applying static analysis, strict input allowlisting, constant-time PBKDF2-SHA512 credential hashing, JWT secret enforcement, and NoSQL injection defenses across every layer of the stack.
+        </p>
+      </div>
+    </div>
+
+    <h3>How the ePortfolio Artifacts Fit Together</h3>
+    <p>
+      The three enhanced artifacts presented below form a cohesive demonstration of end-to-end software engineering mastery: securing server endpoints (<strong>CS 305</strong>), optimizing in-memory data structures and automated verification suites (<strong>CS 320</strong>), and engineering high-throughput, indexed database persistence layers (<strong>CS 465</strong>).
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="docs/Torrens_CS499_Professional_Self_Assessment.docx">Download Self-Assessment (.docx)</a>
+    </div>
+  </section>
+
+  <!-- 2. INFORMAL CODE REVIEW VIDEO -->
+  <section id="code-review">
+    <h2>Informal Code Review Walkthrough</h2>
+    <p>
+      Prior to implementing enhancements, I conducted a structured code review evaluating baseline functionality, architectural bottlenecks, security vulnerabilities, and testing gaps across my selected CS 305, CS 320, and CS 465 artifacts, mapping each planned improvement to the five CS 499 program outcomes.
+    </p>
+    <ul>
+      <li><strong>Existing Functionality Walkthrough:</strong> Baseline review of static Spring Boot hashing, linear JUnit 4/5 object assertions, and Express/Mongoose CRUD routes.</li>
+      <li><strong>Code Analysis &amp; Vulnerability Identification:</strong> Identified unescaped HTML output, raw stack traces, O(n) lookup patterns, missing cryptographic imports, and unindexed database queries.</li>
+      <li><strong>Enhancement Roadmap:</strong> Defined concrete refactoring targets for RESTful JSON security, O(1)/O(log n) data structures, and indexed MongoDB aggregations.</li>
+    </ul>
+    <div class="btn-group">
+      <!-- Replace the href below with your unlisted YouTube/Loom link if hosted externally -->
+      <a class="btn btn-primary" href="#code-review-video" target="_blank" rel="noopener">Watch Code Review Screencast</a>
+    </div>
+  </section>
+
+  <!-- 3. ENHANCEMENT ONE: SOFTWARE DESIGN & ENGINEERING -->
+  <section id="software-design">
+    <h2>Enhancement One: Software Design and Engineering</h2>
+    <p><strong>Artifact:</strong> <code>SslServerApplication.java</code> &bull; <strong>Origin:</strong> CS 305 Software Security</p>
+    <p>
+      Refactored a static Spring Boot checksum prototype into a defensive, production-ready RESTful JSON web service. Replaced raw unescaped HTML markup and <code>e.printStackTrace()</code> calls with Spring <code>ResponseEntity</code> status handling, regex input allowlisting (1&ndash;256 safe characters), HTML output escaping, UTF-8 byte standardization, cryptographic algorithm allowlisting (<code>SHA-256</code>, <code>SHA-384</code>, <code>SHA-512</code>), and structured SLF4J logging.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-secondary" href="artifacts/cs305_software_design/original/SslServerApplication.java">View Original Code</a>
+      <a class="btn btn-primary" href="artifacts/cs305_software_design/enhanced/SslServerApplication.java">View Enhanced Code</a>
+      <a class="btn btn-secondary" href="docs/CS%20499%20Milestone%20Two%20Assignment%20-%20Breia%20Torrens.docx">Read Milestone Two Narrative (.docx)</a>
+    </div>
+  </section>
+
+  <!-- 4. ENHANCEMENT TWO: ALGORITHMS & DATA STRUCTURES -->
+  <section id="algorithms">
+    <h2>Enhancement Two: Algorithms and Data Structures</h2>
+    <p><strong>Artifacts:</strong> <code>AppointmentTest.java</code>, <code>ContactTest.java</code>, <code>TaskTest.java</code> &bull; <strong>Origin:</strong> CS 320 Software Test Automation &amp; QA</p>
+    <p>
+      Transformed linear object-validation tests into an algorithmically optimized scheduling, directory indexing, and task-prioritization suite. Engineered dual-index <code>HashMap</code> (O(1) lookup) and Red-Black Tree <code>TreeMap</code> (O(log n + k) range and prefix search) structures alongside min-heap/max-heap <code>PriorityQueue</code> schedulers and a LIFO <code>ArrayDeque</code> audit stack—verified across <strong>22 JUnit 5 parameterized tests (100% pass rate)</strong> and a <strong>10,000-record scalability benchmark</strong>.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-secondary" href="artifacts/cs320_algorithms/original/">Original CS 320 Files</a>
+      <a class="btn btn-primary" href="artifacts/cs320_algorithms/enhanced/">Enhanced CS 320 Files</a>
+      <a class="btn btn-secondary" href="docs/CS%20499%20Milestone%20Three%20Assignment%20-%20Breia%20Torrens.docx">Read Milestone Three Narrative (.docx)</a>
+    </div>
+  </section>
+
+  <!-- 5. ENHANCEMENT THREE: DATABASES -->
+  <section id="databases">
+    <h2>Enhancement Three: Databases</h2>
+    <p><strong>Artifacts:</strong> <code>travlr.js</code>, <code>user.js</code>, <code>authentication.js</code>, <code>trips.js</code> &bull; <strong>Origin:</strong> CS 465 Full Stack Development (Travlr Getaways)</p>
+    <p>
+      Hardened and optimized the MongoDB and Mongoose persistence layer by implementing unique business key constraints, compound B-Tree indexes (<code>{ isActive: 1, start: 1 }</code>, <code>{ resort: 1, pricePerPerson: 1 }</code>), weighted full-text search, optimistic concurrency control, OWASP-standard 100,000-iteration PBKDF2-SHA512 hashing with constant-time comparison, NoSQL operator injection guards, paginated <code>.lean()</code> queries, soft-delete archiving, and a native MongoDB resort aggregation pipeline—verified across <strong>14 integration and schema tests (100% pass rate)</strong>.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-secondary" href="artifacts/cs465_databases/original/">Original CS 465 Files</a>
+      <a class="btn btn-primary" href="artifacts/cs465_databases/enhanced/">Enhanced CS 465 Files</a>
+      <a class="btn btn-secondary" href="docs/CS%20499%20Milestone%20Four%20Assignment%20-%20Breia%20Torrens.docx">Read Milestone Four Narrative (.docx)</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Breia Torrens &bull; Computer Science Capstone ePortfolio &bull; Hosted on GitHub Pages</p>
+</footer>
 
 </body>
 </html>
